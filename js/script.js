@@ -537,8 +537,67 @@ renderFavorites();
 
 /* Carrossel automático: pausa quando o usuário interage */
 let carouselPaused = false;
+let carouselDragging = false;
 
 const featured = document.getElementById("featured-card");
+let pointerStart = null;
+let lastDragAt = 0;
+
+featured.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest("button")) return;
+
+    pointerStart = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        dragged: false
+    };
+    carouselDragging = true;
+    featured.setPointerCapture(event.pointerId);
+});
+
+featured.addEventListener("pointermove", event => {
+    if (!pointerStart || event.pointerId !== pointerStart.id) return;
+
+    const deltaX = event.clientX - pointerStart.x;
+    const deltaY = event.clientY - pointerStart.y;
+
+    if (Math.abs(deltaX) > 8 && Math.abs(deltaX) > Math.abs(deltaY)) {
+        pointerStart.dragged = true;
+        featured.classList.add("is-dragging");
+    }
+});
+
+function finishCarouselPointer(event, cancelled = false) {
+    if (!pointerStart || event.pointerId !== pointerStart.id) return;
+
+    const deltaX = event.clientX - pointerStart.x;
+
+    if (!cancelled && pointerStart.dragged) {
+        lastDragAt = Date.now();
+
+        if (Math.abs(deltaX) >= 40) {
+            const direction = deltaX < 0 ? "next" : "previous";
+            slide(currentSlide + (direction === "next" ? 1 : -1), direction);
+        }
+    }
+
+    pointerStart = null;
+    carouselDragging = false;
+    featured.classList.remove("is-dragging");
+}
+
+featured.addEventListener("pointerup", event => finishCarouselPointer(event));
+featured.addEventListener("pointercancel", event => finishCarouselPointer(event, true));
+
+featured.addEventListener("click", event => {
+    if (!event.target.closest("button") && event.detail !== 0 && Date.now() - lastDragAt < 500) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+}, true);
+
+featured.addEventListener("dragstart", event => event.preventDefault());
 
 featured.addEventListener("mouseenter", () => carouselPaused = true);
 featured.addEventListener("mouseleave", () => carouselPaused = false);
@@ -548,7 +607,7 @@ featured.addEventListener("focusout", () => carouselPaused = false);
 
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     setInterval(() => {
-        if (!carouselPaused) {
+        if (!carouselPaused && !carouselDragging) {
             slide((currentSlide + 1) % featuredSlides.length, "next");
         }
     }, 5000);

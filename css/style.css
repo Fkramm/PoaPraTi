@@ -355,6 +355,13 @@ main {
 
 .feature-card {
     margin-bottom: 5px;
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+.feature-card.is-dragging {
+    cursor: grabbing;
+    user-select: none;
 }
 
 .feature-card.is-sliding-next {
