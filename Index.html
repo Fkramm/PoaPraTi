@@ -82,11 +82,73 @@
       <p class="status" id="status" role="status"></p>
      </div>
     </section>
-    <section id="results-view" class="view inner canva-section">
-     <h1 id="results-title">Descobrir</h1>
-     <p class="intro" id="results-intro">Explore Porto Alegre do seu jeito.</p>
-     <div id="results-list" class="list canva-list"></div>
-    </section>
+ <section id="results-view" class="view inner canva-section">
+
+    <h1 id="results-title">Descobrir</h1>
+
+    <p class="intro" id="results-intro">
+        Explore Porto Alegre do seu jeito.
+    </p>
+
+    <!-- Painel de filtros -->
+    <div class="filter-panel">
+
+        <div class="filter-heading">
+            <span>
+                <i data-lucide="sliders-horizontal"></i>
+                Filtre seu passeio
+            </span>
+        </div>
+
+        <p class="filter-label">O QUE VOCÊ QUER FAZER?</p>
+
+        <div class="filter-options">
+            <button class="filter-option active" data-filter-category="Todas">
+                Todas
+            </button>
+
+            <button class="filter-option" data-filter-category="Ao ar livre">
+                <i data-lucide="trees"></i>
+                Ao ar livre
+            </button>
+
+            <button class="filter-option" data-filter-category="Cultura">
+                <i data-lucide="landmark"></i>
+                Cultura
+            </button>
+
+            <button class="filter-option" data-filter-category="Gastronomia">
+                <i data-lucide="utensils"></i>
+                Gastronomia
+            </button>
+        </div>
+
+        <div class="filter-divider"></div>
+
+        <p class="filter-label">REFINE A BUSCA</p>
+
+        <div class="filter-options">
+            <button class="filter-option" id="filter-free">
+                <i data-lucide="ticket"></i>
+                Gratuitos
+            </button>
+
+            <button class="filter-option" id="filter-accessible">
+                <i data-lucide="accessibility"></i>
+                Acesso facilitado
+            </button>
+        </div>
+
+    </div>
+
+    <div class="results-heading">
+        <h2>Explore Porto Alegre</h2>
+        <span id="results-count"></span>
+    </div>
+
+    <div id="results-list" class="list canva-list"></div>
+
+</section>
     <section id="map-view" class="view inner canva-section">
      <h1>Mapa</h1>
      <p class="intro">Encontre passeios pela cidade.</p>

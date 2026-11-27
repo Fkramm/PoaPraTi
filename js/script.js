@@ -157,28 +157,91 @@ function card(item) {
 
     el.className = "result-card canva-card";
 
-    el.innerHTML = `
-        <img
-            class="canva-image"
-            src="${item.image}"
-            alt="${item.alt}"
-            loading="lazy"
-        >
+    const categoryNames = {
+        "Parques": "Ao ar livre",
+        "Esportes": "Ao ar livre",
+        "Shows": "Cultura",
+        "Comida": "Gastronomia"
+    };
 
-        <div class="details">
-            <h3>${item.title}</h3>
-            <p>${item.meta}</p>
+    const categoryIcons = {
+        "Parques": "trees",
+        "Esportes": "bike",
+        "Shows": "landmark",
+        "Comida": "utensils"
+    };
+
+    const isFree =
+        item.meta.toLowerCase().includes("gratuito") ||
+        item.features.some(f => f.toLowerCase() === "gratuito");
+
+    const hasAccessibility =
+        item.accessibility === true ||
+        item.features.some(f =>
+            f.toLowerCase() === "acesso facilitado"
+        );
+
+    const accessibilityText = hasAccessibility
+        ? "Acesso facilitado"
+        : "Acessibilidade a confirmar";
+
+    el.innerHTML = `
+        <div class="result-image">
+            <img
+                src="${item.image}"
+                alt="${item.alt}"
+                loading="lazy"
+            >
+
+            <span class="result-category">
+                <i data-lucide="${categoryIcons[item.category] || "map-pin"}"></i>
+                ${categoryNames[item.category] || item.category}
+            </span>
         </div>
 
-        <button
-            class="round-arrow canva-button"
-            aria-label="Ver detalhes de ${item.title}"
-        >
-            <i data-lucide="chevron-right"></i>
-        </button>
+        <div class="result-content">
+
+            <h3>${item.title}</h3>
+
+            <p class="result-description">
+                ${item.description}
+            </p>
+
+            <div class="result-info">
+                <span>
+                    <i data-lucide="${categoryIcons[item.category] || "info"}"></i>
+                    ${item.meta}
+                </span>
+
+                ${isFree ? `
+                    <span>
+                        <i data-lucide="ticket"></i>
+                        Gratuito
+                    </span>
+                ` : ""}
+            </div>
+
+            <div class="result-bottom">
+                <span class="accessibility-info ${hasAccessibility ? "confirmed" : ""}">
+                    <i data-lucide="accessibility"></i>
+                    ${accessibilityText}
+                </span>
+
+                <button
+                    class="result-details"
+                    aria-label="Ver detalhes de ${item.title}"
+                >
+                    Ver detalhes
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </div>
+
+        </div>
     `;
 
-    el.querySelector("button").onclick = () => openDetail(item.id);
+    el.querySelector(".result-details").onclick = () => {
+        openDetail(item.id);
+    };
 
     return el;
 }
@@ -249,16 +312,124 @@ function go(view) {
     });
 }
 
+/* Sistema de filtros */
+let resultsSource = [];
+
+let resultsFilters = {
+    category: "Todas",
+    free: false,
+    accessible: false
+};
+
+function filterResults() {
+    let filtered = resultsSource.filter(item => {
+
+        const category = item.category;
+
+        const isOutdoor =
+            category === "Parques" ||
+            category === "Esportes";
+
+        const isCulture = category === "Shows";
+
+        const isFood = category === "Comida";
+
+        const categoryMatch =
+            resultsFilters.category === "Todas" ||
+            (resultsFilters.category === "Ao ar livre" && isOutdoor) ||
+            (resultsFilters.category === "Cultura" && isCulture) ||
+            (resultsFilters.category === "Gastronomia" && isFood);
+
+        const isFree =
+            item.meta.toLowerCase().includes("gratuito") ||
+            item.features.some(f => f.toLowerCase() === "gratuito");
+
+        const isAccessible =
+            item.accessibility === true ||
+            item.features.some(f =>
+                f.toLowerCase() === "acesso facilitado"
+            );
+
+        return categoryMatch &&
+            (!resultsFilters.free || isFree) &&
+            (!resultsFilters.accessible || isAccessible);
+    });
+
+    renderList($("results-list"), filtered);
+
+    $("results-count").textContent =
+        filtered.length + (filtered.length === 1
+            ? " opção para explorar"
+            : " opções para explorar");
+
+    $("results-intro").textContent =
+        filtered.length + (filtered.length === 1
+            ? " opção encontrada."
+            : " opções encontradas.");
+}
+
+/* Abrir resultados */
 function showResults(title, list) {
     $("results-title").textContent = title;
 
-    $("results-intro").textContent =
-        list.length + " opção" + (list.length === 1 ? "" : "ões") + " para explorar.";
+    resultsSource = list;
 
-    renderList($("results-list"), list);
+    resultsFilters.category = "Todas";
+    resultsFilters.free = false;
+    resultsFilters.accessible = false;
 
+    document.querySelectorAll("[data-filter-category]").forEach(b => {
+        b.classList.toggle(
+            "active",
+            b.dataset.filterCategory === "Todas"
+        );
+    });
+
+    $("filter-free").classList.remove("active");
+    $("filter-accessible").classList.remove("active");
+
+    filterResults();
+
+    icons();
     go("results");
 }
+
+/* Botões de categoria */
+document.querySelectorAll("[data-filter-category]").forEach(button => {
+    button.onclick = () => {
+        resultsFilters.category = button.dataset.filterCategory;
+
+        document.querySelectorAll("[data-filter-category]").forEach(b => {
+            b.classList.toggle("active", b === button);
+        });
+
+        filterResults();
+        icons();
+    };
+});
+
+/* Filtro de gratuitos */
+$("filter-free").onclick = () => {
+    resultsFilters.free = !resultsFilters.free;
+
+    $("filter-free").classList.toggle("active", resultsFilters.free);
+
+    filterResults();
+    icons();
+};
+
+/* Filtro de acessibilidade */
+$("filter-accessible").onclick = () => {
+    resultsFilters.accessible = !resultsFilters.accessible;
+
+    $("filter-accessible").classList.toggle(
+        "active",
+        resultsFilters.accessible
+    );
+
+    filterResults();
+    icons();
+};
 
 
 /* Detalhes dos lugares */
