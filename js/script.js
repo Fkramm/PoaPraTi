@@ -87,6 +87,7 @@ const items = [
 /* Configurações iniciais */
 let records = JSON.parse(localStorage.getItem("poa-favorites") || "[]");
 let currentSlide = 0;
+const featuredSlides = ["orla", "gasometro", "redencao", "gastronomia"];
 let currentDetail = null;
 let map = null;
 let activeCategory = "";
@@ -307,12 +308,15 @@ function openDetail(id) {
 
 
 /* Carrossel de sugestões */
-function slide(n) {
-    currentSlide = n;
+function slide(n, direction) {
+    const nextSlide = (n + featuredSlides.length) % featuredSlides.length;
 
-    let item = items[
-        ["orla", "gasometro", "redencao", "gastronomia"][n]
-    ];
+    if (nextSlide === currentSlide) return;
+
+    const previousSlide = currentSlide;
+    currentSlide = nextSlide;
+
+    let item = items.find(x => x.id === featuredSlides[nextSlide]);
 
     $("orla-image").src = item.image;
     $("orla-image").alt = item.alt;
@@ -324,8 +328,15 @@ function slide(n) {
 
     document.querySelector("#featured-card .heart").dataset.favorite = item.id;
 
+    const featuredCard = $("featured-card");
+    const slideDirection = direction || (nextSlide > previousSlide ? "next" : "previous");
+
+    featuredCard.classList.remove("is-sliding-next", "is-sliding-previous");
+    void featuredCard.offsetWidth;
+    featuredCard.classList.add(`is-sliding-${slideDirection}`);
+
     document.querySelectorAll(".dot").forEach((d, i) => {
-        d.classList.toggle("active", i === n);
+        d.classList.toggle("active", i === nextSlide);
     });
 
     refreshHearts();
@@ -538,7 +549,7 @@ featured.addEventListener("focusout", () => carouselPaused = false);
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     setInterval(() => {
         if (!carouselPaused) {
-            slide((currentSlide + 1) % 4);
+            slide((currentSlide + 1) % featuredSlides.length, "next");
         }
     }, 5000);
 }

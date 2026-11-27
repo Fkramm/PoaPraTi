@@ -62,6 +62,12 @@ a:focus-visible {
     position: relative;
     padding-bottom: 82px;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
 }
 
 /* Cabeçalho */
@@ -348,6 +354,36 @@ a:focus-visible {
 
 .feature-card {
     margin-bottom: 5px;
+}
+
+.feature-card.is-sliding-next {
+    animation: carousel-slide-next .8s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+.feature-card.is-sliding-previous {
+    animation: carousel-slide-previous .8s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+@keyframes carousel-slide-next {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes carousel-slide-previous {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 .feature-image {
@@ -741,6 +777,13 @@ a:focus-visible {
     color: #fff;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .feature-card.is-sliding-next,
+    .feature-card.is-sliding-previous {
+        animation: none;
+    }
+}
+
 .night .category.active {
     background: #1a1a1a;
     border-color: #fff;
@@ -801,7 +844,7 @@ a:focus-visible {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: 18px 20px 95px;
+    padding: 18px 20px;
     background: #f4f8f9;
     color: #52616a;
     text-align: center;
