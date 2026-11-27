@@ -100,9 +100,10 @@ main {
 }
 
 .bridge {
-    width: 116px;
-    height: 35px;
-    color: var(--navy);
+    width: 200px;
+    height: 80px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 .topactions {
