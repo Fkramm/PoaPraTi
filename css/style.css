@@ -773,6 +773,7 @@ main {
 }
 
 .sheet {
+    position: relative;
     background: white;
     width: 100%;
     border-radius: 20px 20px 0 0;
@@ -795,6 +796,11 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: start;
+}
+
+.sheet-top .heart {
+    position: static;
+    flex-shrink: 0;
 }
 
 .sheet h2 {
@@ -821,7 +827,7 @@ main {
 .close {
     position: absolute;
     top: 14px;
-    left: 14px;
+    right: 14px;
     z-index: 21;
     background: white;
     border: 0;
@@ -1575,6 +1581,28 @@ main {
     font-size: 15px;
     color: var(--ink);
     margin: 0 0 7px;
+}
+
+.result-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.favorite-indicator {
+    display: none;
+    flex-shrink: 0;
+    color: #D91C57;
+}
+
+.favorite-indicator.visible {
+    display: inline-flex;
+}
+
+.favorite-indicator svg {
+    width: 15px;
+    height: 15px;
+    fill: #D91C57;
 }
 
 .result-description {

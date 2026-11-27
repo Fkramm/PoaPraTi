@@ -449,6 +449,13 @@ function refreshHearts() {
         );
     });
 
+    document.querySelectorAll("[data-favorite-indicator]").forEach(indicator => {
+        indicator.classList.toggle(
+            "visible",
+            saved(indicator.dataset.favoriteIndicator)
+        );
+    });
+
     if (currentDetail) {
         $("detail-favorite").classList.toggle("saved", saved(currentDetail));
 
@@ -519,7 +526,16 @@ function card(item) {
 
         <div class="result-content">
 
-            <h3>${item.title}</h3>
+            <h3 class="result-title">
+                <span>${item.title}</span>
+                <span
+                    class="favorite-indicator ${saved(item.id) ? "visible" : ""}"
+                    data-favorite-indicator="${item.id}"
+                    aria-label="Favorito"
+                >
+                    <i data-lucide="heart" aria-hidden="true"></i>
+                </span>
+            </h3>
 
             <p class="result-description">
                 ${item.description}
