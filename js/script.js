@@ -1,4 +1,3 @@
-
 /* Lugares e eventos cadastrados */
 const items = [
    {
@@ -240,7 +239,151 @@ const items = [
         features: ["Cadeirante", "Passeio ao ar livre", "Vista para o Guaíba"],
         mapUrl: "https://www.google.com/maps/search/?api=1&query=Fundacao+Ibere+Camargo+Porto+Alegre",
         instagramUrl: "https://www.instagram.com/explore/tags/fundacaoiberecamargo/"
-    }
+    },
+
+
+    /* SHOWS */
+
+    {
+        id: "churrasquinho",
+        title: "Churrasquinho Menos É Mais",
+        meta: "Show • 05/12/2026 às 14h",
+        category: "Shows",
+        zone: "Centro",
+        price: "Pago",
+        date: "2026-12-05",
+        accessibility: ["cadeirante", "piso tátil", "banheiro acessível"],
+        image: "https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg",
+        alt: "Imagem ilustrativa de um show musical",
+        description: "O grupo Menos É Mais chega a Porto Alegre com o Churrasquinho, reunindo pagode e música ao vivo no Parque Harmonia.",
+        features: [
+            "Show musical",
+            "Data: 5 de dezembro de 2026",
+            "Horário: 14h",
+            "Local: Parque Harmonia",
+            "Consultar classificação e informações do evento"
+        ],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Parque+Mauricio+Sirotsky+Sobrinho+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/grupoonda/",
+        ticketUrl: "https://embedstore.ingresse.com/tickets/www.ingresse.com/event/104675?passkey=pensanoevento"
+    },
+
+    {
+        id: "universo-alegria",
+        title: "Universo Alegria 2026",
+        meta: "Festival musical • 19/12/2026",
+        category: "Shows",
+        zone: "Zona Norte",
+        price: "Pago",
+        date: "2026-12-19",
+        accessibility: ["cadeirante", "elevador", "banheiro acessível"],
+        image: "https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg",
+        alt: "Imagem ilustrativa de um festival musical",
+        description: "Festival de música que acontece na Arena do Grêmio, em Porto Alegre, com diferentes setores e experiências para o público.",
+        features: [
+            "Festival musical",
+            "Data: 19 de dezembro de 2026",
+            "Local: Arena do Grêmio",
+            "Diferentes setores e modalidades de ingresso",
+            "Consultar informações sobre acessibilidade"
+        ],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Arena+do+Gremio+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/explore/tags/universoalegria/",
+        ticketUrl: "https://www.universoalegria.com.br/portoalegre"
+    },
+
+    /* EVENTOS */
+
+    {
+        id: "poa-encantada",
+        title: "Porto Alegre Encantada",
+        meta: "Evento de Natal • 03 a 23/12/2026",
+        category: "Eventos",
+        zone: "Centro",
+        price: ["Gratuito", "Pago"],
+        date: "2026-12-03",
+        accessibility: ["cadeirante", "piso tátil"],
+        image: "https://images.pexels.com/photos/1708601/pexels-photo-1708601.jpeg",
+        alt: "Imagem ilustrativa de decoração natalina",
+        description: "Uma programação especial de Natal no Parque Harmonia, com atrações gratuitas e pagas, incluindo o espetáculo Meu Pedido de Natal.",
+        features: [
+            "Programação de Natal",
+            "De 3 a 23 de dezembro de 2026",
+            "Atrações gratuitas e pagas",
+            "Espetáculo Meu Pedido de Natal",
+            "Consultar horários e programação"
+        ],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Parque+Harmonia+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/explore/tags/portoalegreencantada/"
+    },
+
+    {
+        id: "reveillon-poa",
+        title: "Réveillon de Porto Alegre",
+        meta: "Virada do ano • 31/12/2026",
+        category: "Eventos",
+        zone: "Centro",
+        price: ["Gratuito", "Pago"],
+        date: "2026-12-31",
+        accessibility: ["cadeirante"],
+        image: "https://images.pexels.com/photos/1693095/pexels-photo-1693095.jpeg",
+        alt: "Imagem ilustrativa de fogos de artifício",
+        description: "Celebração de Ano-Novo em Porto Alegre, com programação prevista das 16h30 do dia 31 de dezembro até as 3h do dia 1º de janeiro. Também haverá transmissão pelo canal oficial da Prefeitura no YouTube.",
+        features: [
+            "Evento de Ano-Novo",
+            "Início: 31/12/2026 às 16h30",
+            "Término: 01/01/2027 às 3h",
+            "Transmissão pelo YouTube da Prefeitura",
+            "Local e programação presencial a confirmar"
+        ],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Reveillon+Porto+Alegre+2026",
+        instagramUrl: "https://www.instagram.com/explore/tags/reveillonpoa/",
+        ticketUrl: "https://prefeitura.poa.br/reveillonpoa"
+    },
+
+    {
+        id: "festival-viva-rs",
+        title: "Festival Viva o RS",
+        meta: "Evento gratuito • 28/11/2026",
+        category: "Eventos",
+        zone: "Centro",
+        price: "Gratuito",
+        date: "2026-11-28",
+        accessibility: ["cadeirante", "banheiro acessível"],
+        image: "./images/festival-viva-rs.jpg",
+        alt: "Festival Viva o RS",
+        description: "Festival gratuito realizado no Cais Embarcadero, em Porto Alegre.",
+        features: [
+            "Entrada gratuita",
+            "Local: Cais Embarcadero",
+            "Endereço: Av. Mauá, 1050 – Centro Histórico",
+            "Data: 28 de novembro de 2026"
+        ],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Cais+Embarcadero+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/"
+    },
+
+    {
+        id: "aniversario-hiphop",
+        title: "Aniversário do Museu Hip Hop RS",
+        meta: "Evento cultural • 05/12/2026",
+        category: "Shows",
+        zone: "Zona Norte",
+        price: "Gratuito",
+        date: "2026-12-05",
+        accessibility: ["cadeirante", "banheiro acessível"],
+        image: "https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg",
+        alt: "Imagem ilustrativa de uma apresentação musical",
+        description: "Comemoração dos três anos do Museu da Cultura Hip Hop RS, com apresentação musical gratuita.",
+        features: [
+            "Evento cultural",
+            "Data: 5 de dezembro de 2026",
+            "Show gratuito",
+            "Horário e programação a confirmar"
+        ],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Museu+da+Cultura+Hip+Hop+RS+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/explore/tags/museudohiphoprs/"
+    },
 ];
 
 /* Configurações iniciais */
@@ -507,9 +650,13 @@ function filterResults() {
             resultsFilters.zone === "Todas" ||
             item.zone === resultsFilters.zone;
 
+        const itemPrices = Array.isArray(item.price)
+            ? item.price
+            : [item.price];
+
         const priceMatch =
             resultsFilters.price === "Todos" ||
-            item.price === resultsFilters.price;
+            itemPrices.includes(resultsFilters.price);
 
         const accessibilityMatch =
             resultsFilters.accessibility === "Todas" ||
@@ -778,14 +925,14 @@ $("all-categories").onclick = () => {
 $("all-places").onclick = () => {
     showResults(
         "Você pode gostar",
-        items.filter(x => x.id !== "festival")
+        items.filter(x => x.category !== "Eventos")
     );
 };
 
 $("all-events").onclick = () => {
     showResults(
         "Eventos da semana",
-        items.filter(x => x.id === "festival")
+        items.filter(x => x.id === "festival-viva-rs")
     );
 };
 
@@ -951,7 +1098,7 @@ document.addEventListener("click", event => {
 
 
 /* Eventos e favoritos */
-$("event-open").onclick = () => openDetail("festival");
+$("event-open").onclick = () => openDetail("festival-viva-rs");
 
 $("featured-open").onclick = () => openDetail("orla");
 
