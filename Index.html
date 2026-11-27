@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POA Pra Ti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+ </head>
+ <body>
+  <div class="app" id="app">
+   <header class="topbar canva-header">
+    <button class="brand canva-button" id="brand" aria-label="Ir para o início"><span>POA</span><span>PRA TI</span></button>
+    <svg class="bridge" viewBox="0 0 130 40" fill="none" aria-hidden="true">
+     <path d="M3 31h124M15 29l47-19 53 19M62 4v27M67 4v27M19 29L62 11M34 29l28-18M49 29l13-18M81 29L67 11M96 29L67 11M111 29L67 11M9 32h113" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+    <div class="topactions">
+     <button id="theme-button" class="iconbtn canva-button" aria-label="Alternar tema"><i data-lucide="moon"></i></button><button id="menu-button" class="iconbtn canva-button" aria-label="Abrir menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+    </div>
+    <nav class="menu canva-menu" id="menu" aria-label="Menu principal">
+     <button data-go="home">Início</button><button data-go="map">Mapa</button><button data-go="favorites">Favoritos</button><button data-go="profile">Perfil</button>
+    </nav>
+   </header>
+   <main>
+    <section id="home-view" class="view active canva-section">
+     <div class="hero canva-banner">
+      <img id="hero-image" class="canva-image" src="https://images.pexels.com/photos/32635584/pexels-photo-32635584.jpeg" alt="Panorama da cidade de Porto Alegre junto à água" loading="lazy">
+      <div class="hero-copy">
+       <h1>Descubra o que fazer
+        <br>
+        em Porto Alegre!</h1>
+       <p>Shows, passeios, gastronomia e muito mais.</p>
+      </div>
+     </div>
+     <div class="search-wrap">
+      <div class="searchbox canva-input">
+       <i data-lucide="search"></i><input id="search" type="search" aria-label="O que você está procurando?" placeholder="O que você está procurando?"><i data-lucide="map-pin"></i>
+      </div>
+     </div>
+     <div class="content">
+      <div class="section-head">
+       <h2>Explore por categoria</h2>
+       <button class="textlink canva-button" id="all-categories">Ver todos <i data-lucide="arrow-right"></i></button>
+      </div>
+      <div class="categories canva-list" id="categories">
+       <button class="category canva-button" data-category="Comida"><i data-lucide="utensils"></i>Comida</button> <button class="category canva-button" data-category="Shows"><i data-lucide="music-2"></i>Shows</button> <button class="category canva-button" data-category="Parques"><i data-lucide="trees"></i>Parques</button> <button class="category canva-button" data-category="Esportes"><i data-lucide="person-standing"></i>Esportes</button>
+      </div>
+      <div class="section-head">
+       <h2>Você pode gostar...</h2>
+       <button class="textlink canva-button" id="all-places">Ver todos <i data-lucide="arrow-right"></i></button>
+      </div>
+      <article class="feature-card canva-card" id="featured-card">
+       <div class="feature-image">
+        <img id="orla-image" class="canva-image" src="https://images.pexels.com/photos/38075637/pexels-photo-38075637.jpeg" alt="Orla iluminada de Porto Alegre ao entardecer" loading="lazy"><button class="heart canva-button" data-favorite="orla" aria-label="Salvar Orla do Guaíba nos favoritos"><i data-lucide="heart"></i></button>
+       </div>
+       <div class="card-bottom">
+        <div>
+         <h3 id="featured-title">Orla do Guaíba</h3>
+         <p id="featured-subtitle">Passeio ao ar livre • Gratuito</p>
+        </div>
+        <button class="round-arrow canva-button" id="featured-open" aria-label="Ver detalhes da Orla do Guaíba"><i data-lucide="chevron-right"></i></button>
+       </div>
+      </article>
+      <div class="dots" id="dots" aria-label="Sugestões">
+       <button class="dot active canva-button" data-slide="0" aria-label="Sugestão 1"></button><button class="dot canva-button" data-slide="1" aria-label="Sugestão 2"></button><button class="dot canva-button" data-slide="2" aria-label="Sugestão 3"></button><button class="dot canva-button" data-slide="3" aria-label="Sugestão 4"></button>
+      </div>
+      <div class="section-head">
+       <h2>Eventos da semana</h2>
+       <button class="textlink canva-button" id="all-events">Ver todos <i data-lucide="arrow-right"></i></button>
+      </div>
+      <article class="event-card canva-card">
+       <img id="festival-image" class="canva-image" src="https://images.pexels.com/photos/31864751/pexels-photo-31864751.jpeg" alt="Árvores e gramado em um parque de Porto Alegre" loading="lazy">
+       <div class="event-info">
+        <h3>Festival de Inverno</h3>
+        <p>12 a 27/07 • Parque da Redenção</p>
+       </div>
+       <button class="round-arrow canva-button" id="event-open" aria-label="Ver detalhes do Festival de Inverno"><i data-lucide="chevron-right"></i></button>
+      </article>
+      <p class="status" id="status" role="status"></p>
+     </div>
+    </section>
+    <section id="results-view" class="view inner canva-section">
+     <h1 id="results-title">Descobrir</h1>
+     <p class="intro" id="results-intro">Explore Porto Alegre do seu jeito.</p>
+     <div id="results-list" class="list canva-list"></div>
+    </section>
+    <section id="map-view" class="view inner canva-section">
+     <h1>Mapa</h1>
+     <p class="intro">Encontre passeios pela cidade.</p>
+     <div id="map" class="canva-panel" aria-label="Mapa interativo de Porto Alegre"></div>
+     <p class="map-note">Toque nos marcadores para ver os lugares.</p>
+    </section>
+    <section id="favorites-view" class="view inner canva-section">
+     <h1>Favoritos</h1>
+     <p class="intro">Seus lugares e eventos salvos.</p>
+     <div id="favorites-list" class="list canva-list"></div>
+    </section>
+    <section id="profile-view" class="view inner canva-section">
+     <h1>Perfil</h1>
+     <p class="intro">Sua cidade, novas possibilidades.</p>
+     <div class="profile-box canva-card">
+      <span class="pill canva-tag">POA PRA TI</span>
+      <p>Descubra passeios, gastronomia, música e espaços ao ar livre em Porto Alegre. Use a busca, explore o mapa e guarde seus favoritos para voltar depois.</p>
+     </div>
+    </section>
+   </main>
+   <footer class="site-footer"><strong>POA PRA TI</strong><span>Descubra Porto Alegre do seu jeito.</span><small>Projeto demonstrativo • Informações sujeitas a confirmação</small></footer>
+   <nav class="bottom-nav canva-tabs" aria-label="Navegação inferior">
+    <button class="navitem active canva-button" data-go="home"><i data-lucide="house"></i>Início</button><button class="navitem canva-button" data-go="map"><i data-lucide="map-pin"></i>Mapa</button><button class="navitem canva-button" data-go="favorites"><i data-lucide="heart"></i>Favoritos</button><button class="navitem canva-button" data-go="profile"><i data-lucide="user-round"></i>Perfil</button>
+   </nav>
+   <div class="overlay" id="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <button class="close canva-button" id="close-detail" aria-label="Fechar detalhes"><i data-lucide="x"></i></button>
+    <div class="sheet canva-panel">
+     <img id="detail-image" class="canva-image" src="https://images.pexels.com/photos/38075637/pexels-photo-38075637.jpeg" alt="Vista da Orla do Guaíba" loading="lazy">
+     <div class="sheet-body">
+      <div class="sheet-top">
+       <div>
+        <h2 id="detail-title"></h2>
+        <p id="detail-meta"></p>
+       </div>
+       <button class="heart canva-button" id="detail-favorite" aria-label="Salvar nos favoritos"><i data-lucide="heart"></i></button>
+      </div>
+      <span id="detail-category" class="tag canva-tag"></span>
+      <p id="detail-description"></p>
+      <h3 class="detail-heading">Informações do local</h3>
+      <div id="detail-features" class="detail-features"></div>
+      <div class="detail-actions">
+       <a id="detail-map-link" class="detail-link" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer"><i data-lucide="map-pin"></i> Ver no mapa</a>
+       <a id="detail-instagram-link" class="detail-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="instagram"></i> Ver publicações</a>
+      </div>
+      <p class="detail-note">As informações de acessibilidade e movimento são demonstrativas e precisam ser confirmadas com cada estabelecimento.</p>
+      <p class="status" id="detail-status" role="status"></p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script src="js/script.js" defer></script>
+ </body>
+</html>
