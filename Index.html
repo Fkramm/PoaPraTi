@@ -30,14 +30,19 @@
         em Porto Alegre!</h1>
        <p>Shows, passeios, gastronomia e muito mais.</p> </div> </div>
      <div class="search-wrap">
-      <div class="searchbox">
-       <i data-lucide="search"></i><input id="search" type="search" aria-label="O que você está procurando?" placeholder="O que você está procurando?"><i data-lucide="map-pin"></i> </div> </div>
+      <form class="searchbox" id="search-form" role="search">
+       <button type="submit" class="search-submit" aria-label="Buscar"><i data-lucide="search"></i></button>
+       <input id="search" type="search" role="combobox" aria-label="O que você está procurando?" aria-autocomplete="list" aria-controls="search-suggestions" placeholder="O que você está procurando?" autocomplete="off">
+       <i data-lucide="map-pin" aria-hidden="true"></i>
+      </form>
+       <div id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Sugestões de lugares"></div>
+      </div>
      <div class="content">
       <div class="section-head">
        <h2>Explore por categoria</h2>
        <button class="textlink" id="all-categories">Ver todos <i data-lucide="arrow-right"></i></button> </div>
       <div class="categories" id="categories">
-       <button class="category" data-category="Comida"><i data-lucide="utensils"></i>Comida</button> <button class="category" data-category="Shows"><i data-lucide="music-2"></i>Shows</button> <button class="category" data-category="Parques"><i data-lucide="trees"></i>Parques</button> <button class="category" data-category="Esportes"><i data-lucide="person-standing"></i>Esportes</button> </div>
+       <button class="category" data-category="Gastronomia"><i data-lucide="utensils"></i>Comida</button> <button class="category" data-category="Shows"><i data-lucide="music-2"></i>Shows</button> <button class="category" data-category="Parques"><i data-lucide="trees"></i>Parques</button> <button class="category" data-category="Esportes"><i data-lucide="person-standing"></i>Esportes</button> </div>
       <div class="section-head">
        <h2>Você pode gostar...</h2>
        <button class="textlink" id="all-places">Ver todos <i data-lucide="arrow-right"></i></button> </div>
@@ -76,36 +81,51 @@
                 <i data-lucide="sliders-horizontal"></i>
                 Filtre seu passeio </span> </div>
 
-        <p class="filter-label">O QUE VOCÊ QUER FAZER?</p>
+        <div class="filter-group">
+            <h3>Categoria</h3>
+            <div class="filter-options">
+                <button class="filter-option active" data-filter-category="Todas">Todas</button>
+                <button class="filter-option" data-filter-category="Parques">Parques</button>
+                <button class="filter-option" data-filter-category="Cultura">Cultura</button>
+                <button class="filter-option" data-filter-category="Gastronomia">Gastronomia</button>
+                <button class="filter-option" data-filter-category="Esportes">Esportes</button>
+                <button class="filter-option" data-filter-category="Shows">Shows</button>
+                <button class="filter-option" data-filter-category="Eventos">Eventos</button>
+            </div>
+        </div>
 
-        <div class="filter-options">
-            <button class="filter-option active" data-filter-category="Todas">
-                Todas </button>
+        <div class="filter-group">
+            <h3>Região</h3>
+            <select id="filter-zone" aria-label="Filtrar por região">
+                <option value="Todas">Todas as regiões</option>
+                <option value="Centro">Centro</option>
+                <option value="Zona Sul">Zona Sul</option>
+                <option value="Zona Norte">Zona Norte</option>
+                <option value="Zona Leste">Zona Leste</option>
+            </select>
+        </div>
 
-            <button class="filter-option" data-filter-category="Ao ar livre">
-                <i data-lucide="trees"></i>
-                Ao ar livre </button>
+        <div class="filter-group">
+            <h3>Preço</h3>
+            <div class="filter-options">
+                <button class="filter-option active" data-filter-price="Todos">Todos</button>
+                <button class="filter-option" data-filter-price="Gratuito">Gratuito</button>
+                <button class="filter-option" data-filter-price="Pago">Pago</button>
+            </div>
+        </div>
 
-            <button class="filter-option" data-filter-category="Cultura">
-                <i data-lucide="landmark"></i>
-                Cultura </button>
-
-            <button class="filter-option" data-filter-category="Gastronomia">
-                <i data-lucide="utensils"></i>
-                Gastronomia </button> </div>
-
-        <div class="filter-divider"></div>
-
-        <p class="filter-label">REFINE A BUSCA</p>
-
-        <div class="filter-options">
-            <button class="filter-option" id="filter-free">
-                <i data-lucide="ticket"></i>
-                Gratuitos </button>
-
-            <button class="filter-option" id="filter-accessible">
-                <i data-lucide="accessibility"></i>
-                Acesso facilitado </button> </div> </div>
+        <div class="filter-group">
+            <h3>Acessibilidade</h3>
+            <select id="filter-accessibility" aria-label="Filtrar por recurso de acessibilidade">
+                <option value="Todas">Todos os recursos</option>
+                <option value="Cadeirante">Acesso para cadeirantes</option>
+                <option value="Banheiro acessível">Banheiro acessível</option>
+                <option value="Piso tátil">Piso tátil</option>
+                <option value="Elevador">Elevador</option>
+                <option value="Libras">Libras</option>
+            </select>
+        </div>
+    </div>
 
     <div class="results-heading">
         <h2>Explore Porto Alegre</h2>

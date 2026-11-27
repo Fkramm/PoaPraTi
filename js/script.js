@@ -1,86 +1,245 @@
 
 /* Lugares e eventos cadastrados */
 const items = [
-    {
+   {
         id: "orla",
         title: "Orla do Guaíba",
-        meta: "Passeio ao ar livre • Gratuito",
+        meta: "Parque • Gratuito",
         category: "Parques",
+        zone: "Zona Sul",
+        price: "Gratuito",
+        accessibility: ["Cadeirante", "Banheiro acessível", "Piso tátil"],
         image: "https://images.pexels.com/photos/38075637/pexels-photo-38075637.jpeg",
-        alt: "Orla iluminada de Porto Alegre ao entardecer",
+        alt: "Imagem ilustrativa da Orla do Guaíba",
         description: "Caminhe à beira do Guaíba, aproveite a vista e descubra um dos passeios mais queridos de Porto Alegre.",
         features: [
             "Passeio ao ar livre",
             "Ciclovia em trechos da orla",
-            "Consultar acessibilidade por trecho",
+            "Cadeirante",
+            "Banheiro acessível",
+            "Piso tátil",
             "Estacionamento nas proximidades"
         ],
         mapUrl: "https://www.google.com/maps/search/?api=1&query=Orla+do+Guaiba+Porto+Alegre",
         instagramUrl: "https://www.instagram.com/explore/tags/orladoguaiba/"
     },
     {
-        id: "festival",
-        title: "Festival de Inverno",
-        meta: "12 a 27/07 • Parque da Redenção",
-        category: "Shows",
+        id: "redencao",
+        title: "Parque da Redenção",
+        meta: "Parque • Gratuito",
+        category: "Parques",
+        zone: "Centro",
+        price: "Gratuito",
+        accessibility: ["Cadeirante", "Banheiro acessível"],
         image: "https://images.pexels.com/photos/31864751/pexels-photo-31864751.jpeg",
-        alt: "Árvores e gramado em um parque de Porto Alegre",
-        description: "Um convite para curtir a programação de inverno no Parque da Redenção. Confira as informações do evento antes de visitar.",
+        alt: "Imagem ilustrativa de um parque arborizado",
+        description: "Um dos parques mais tradicionais de Porto Alegre, ideal para caminhar, descansar e aproveitar atividades ao ar livre.",
         features: [
-            "Evento cultural",
-            "Consultar programação e ingressos",
-            "Verificar acessibilidade com a organização"
+            "Áreas para caminhada e lazer",
+            "Cadeirante",
+            "Banheiro acessível"
         ],
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=Parque+Farroupilha+Porto+Alegre",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Parque+da+Redencao+Porto+Alegre",
         instagramUrl: "https://www.instagram.com/explore/tags/parquedaredencao/"
     },
     {
         id: "gasometro",
         title: "Usina do Gasômetro",
-        meta: "Cultura e paisagem • Orla",
-        category: "Parques",
+        meta: "Cultura • Gratuito",
+        category: "Cultura",
+        zone: "Centro",
+        price: "Gratuito",
+        accessibility: ["Cadeirante", "Banheiro acessível"],
         image: "https://images.pexels.com/photos/38075636/pexels-photo-38075636.jpeg",
-        alt: "Usina do Gasômetro refletida na água à noite",
-        description: "Um ponto conhecido para contemplar a paisagem e passear pela região da orla.",
+        alt: "Imagem ilustrativa da Usina do Gasômetro",
+        description: "Um dos cartões-postais de Porto Alegre, conhecido pela paisagem do Guaíba e por sua programação cultural.",
         features: [
             "Espaço cultural",
-            "Acesso e estrutura devem ser confirmados",
-            "Transporte público nas proximidades"
+            "Cadeirante",
+            "Banheiro acessível"
         ],
         mapUrl: "https://www.google.com/maps/search/?api=1&query=Usina+do+Gasometro+Porto+Alegre",
         instagramUrl: "https://www.instagram.com/explore/tags/usinadogasometro/"
     },
     {
-        id: "redencao",
-        title: "Parque da Redenção",
-        meta: "Natureza e lazer • Gratuito",
-        category: "Esportes",
-        image: "https://images.pexels.com/photos/31864751/pexels-photo-31864751.jpeg",
-        alt: "Área verde arborizada em Porto Alegre",
-        description: "Espaço verde para caminhar, descansar e aproveitar o dia ao ar livre.",
-        features: [
-            "Parque público",
-            "Áreas para caminhada e lazer",
-            "Consultar acessibilidade dos diferentes acessos"
-        ],
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=Parque+Farroupilha+Porto+Alegre",
-        instagramUrl: "https://www.instagram.com/explore/tags/parquedaredencao/"
+        id: "mercado",
+        title: "Mercado Público",
+        meta: "Gastronomia • Gratuito",
+        category: "Gastronomia",
+        zone: "Centro",
+        price: "Gratuito",
+        accessibility: ["Cadeirante", "Banheiro acessível"],
+        image: "https://images.pexels.com/photos/32635586/pexels-photo-32635586.jpeg",
+        alt: "Imagem ilustrativa de gastronomia",
+        description: "Um dos pontos históricos mais conhecidos da cidade, com bancas, restaurantes e produtos tradicionais.",
+        features: ["Cadeirante", "Banheiro acessível", "Comércio e gastronomia"],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Mercado+Publico+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/explore/tags/mercadopublicodeportoalegre/"
     },
     {
-        id: "gastronomia",
-        title: "Sabores da cidade",
-        meta: "Gastronomia • Porto Alegre",
-        category: "Comida",
+        id: "casa-cultura",
+        title: "Casa de Cultura Mario Quintana",
+        meta: "Cultura • Gratuito",
+        category: "Cultura",
+        zone: "Centro",
+        price: "Gratuito",
+        accessibility: ["Cadeirante", "Elevador", "Libras"],
+        image: "https://images.pexels.com/photos/38075636/pexels-photo-38075636.jpeg",
+        alt: "Imagem ilustrativa de um espaço cultural",
+        description: "Um centro cultural instalado no antigo Hotel Majestic, com exposições, cinema, teatro, música e oficinas.",
+        features: ["Cadeirante", "Elevador", "Libras", "Exposições e atividades culturais"],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Casa+de+Cultura+Mario+Quintana+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/ccmarioquintana/"
+    },
+    {
+        id: "ibere-museu",
+        title: "Museu Iberê Camargo",
+        meta: "Cultura • Pago",
+        category: "Cultura",
+        zone: "Zona Sul",
+        price: "Pago",
+        accessibility: ["Cadeirante", "Elevador", "Banheiro acessível"],
+        image: "https://images.pexels.com/photos/38075636/pexels-photo-38075636.jpeg",
+        alt: "Imagem ilustrativa de um museu",
+        description: "Um espaço dedicado à arte e à obra de Iberê Camargo, com exposições em um edifício de arquitetura marcante.",
+        features: ["Cadeirante", "Elevador", "Banheiro acessível", "Exposições de arte"],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Museu+Ibere+Camargo+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/explore/tags/fundacaoiberecamargo/"
+    },
+    {
+        id: "germania",
+        title: "Parque Germânia",
+        meta: "Parque • Gratuito",
+        category: "Parques",
+        zone: "Zona Norte",
+        price: "Gratuito",
+        accessibility: ["Cadeirante", "Banheiro acessível"],
+        image: "https://images.pexels.com/photos/31864751/pexels-photo-31864751.jpeg",
+        alt: "Imagem ilustrativa de um parque",
+        description: "Uma área verde para caminhadas, descanso e atividades ao ar livre na Zona Norte da cidade.",
+        features: ["Cadeirante", "Banheiro acessível", "Áreas de lazer"],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Parque+Germania+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/explore/tags/parquegermania/"
+    },
+    {
+        id: "orla-gasometro",
+        title: "Orla do Gasômetro",
+        meta: "Parque • Gratuito",
+        category: "Parques",
+        zone: "Centro",
+        price: "Gratuito",
+        accessibility: ["Cadeirante", "Piso tátil"],
+        image: "https://images.pexels.com/photos/38075637/pexels-photo-38075637.jpeg",
+        alt: "Imagem ilustrativa da orla de Porto Alegre",
+        description: "Trecho da orla próximo à Usina do Gasômetro, conhecido pela vista do Guaíba e pelo pôr do sol.",
+        features: ["Cadeirante", "Piso tátil", "Passeio ao ar livre"],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Orla+do+Gasometro+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/explore/tags/orladogasometro/"
+    },
+    {
+        id: "arena",
+        title: "Arena do Grêmio",
+        meta: "Esporte • Pago",
+        category: "Esportes",
+        zone: "Zona Norte",
+        price: "Pago",
+        accessibility: ["Cadeirante", "Elevador", "Banheiro acessível"],
+        image: "https://images.pexels.com/photos/38075636/pexels-photo-38075636.jpeg",
+        alt: "Imagem ilustrativa de um estádio",
+        description: "Estádio localizado na Zona Norte de Porto Alegre, palco de partidas e eventos esportivos.",
+        features: ["Cadeirante", "Elevador", "Banheiro acessível", "Eventos esportivos"],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Arena+do+Gremio+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/explore/tags/arenadogremio/"
+    },
+    {
+        id: "beira-rio",
+        title: "Estádio Beira-Rio",
+        meta: "Esporte • Pago",
+        category: "Esportes",
+        zone: "Zona Sul",
+        price: "Pago",
+        accessibility: ["Cadeirante", "Elevador", "Banheiro acessível"],
+        image: "https://images.pexels.com/photos/38075636/pexels-photo-38075636.jpeg",
+        alt: "Imagem ilustrativa de um estádio",
+        description: "Um dos principais estádios da cidade, conhecido por receber jogos e eventos esportivos.",
+        features: ["Cadeirante", "Elevador", "Banheiro acessível", "Eventos esportivos"],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Estadio+Beira+Rio+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/explore/tags/estadiobeirario/"
+    },
+    {
+        id: "feira-bom-fim",
+        title: "Feira do Bom Fim",
+        meta: "Gastronomia • Gratuito",
+        category: "Gastronomia",
+        zone: "Centro",
+        price: "Gratuito",
+        accessibility: ["Cadeirante"],
         image: "https://images.pexels.com/photos/32635586/pexels-photo-32635586.jpeg",
-        alt: "Vista da cidade de Porto Alegre à beira d'água",
-        description: "Explore opções gastronômicas e combine um passeio pela cidade com uma boa refeição.",
-        features: [
-            "Consultar faixa de preço",
-            "Verificar opções vegetarianas",
-            "Consultar acessibilidade e estacionamento"
-        ],
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=restaurantes+Porto+Alegre",
-        instagramUrl: "https://www.instagram.com/explore/tags/comidapoa/"
+        alt: "Imagem ilustrativa de uma feira",
+        description: "Uma opção para passear e conhecer produtos, comidas e o movimento da região do Bom Fim.",
+        features: ["Cadeirante", "Feira ao ar livre", "Gastronomia"],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Feira+Bom+Fim+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/explore/tags/feiradobomfim/"
+    },
+    {
+        id: "jardim-botanico",
+        title: "Jardim Botânico",
+        meta: "Parque • Pago",
+        category: "Parques",
+        zone: "Zona Leste",
+        price: "Pago",
+        accessibility: ["Cadeirante", "Banheiro acessível"],
+        image: "https://images.pexels.com/photos/31864751/pexels-photo-31864751.jpeg",
+        alt: "Imagem ilustrativa de um jardim",
+        description: "Um espaço de preservação da natureza, com coleções de plantas e áreas verdes para conhecer.",
+        features: ["Cadeirante", "Banheiro acessível", "Contato com a natureza"],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Jardim+Botanico+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/explore/tags/jardimbotanicopoa/"
+    },
+    {
+        id: "marinha",
+        title: "Parque Marinha do Brasil",
+        meta: "Esporte • Gratuito",
+        category: "Esportes",
+        zone: "Zona Sul",
+        price: "Gratuito",
+        accessibility: ["Cadeirante", "Banheiro acessível"],
+        image: "https://images.pexels.com/photos/31864751/pexels-photo-31864751.jpeg",
+        alt: "Imagem ilustrativa de uma área verde",
+        description: "Parque com espaços para caminhadas, esportes e lazer ao ar livre, próximo à região da orla.",
+        features: ["Cadeirante", "Banheiro acessível", "Áreas para esportes"],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Parque+Marinha+do+Brasil+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/explore/tags/parquemarinhadobrasil/"
+    },
+    {
+        id: "cais",
+        title: "Cais Embarcadero",
+        meta: "Gastronomia • Gratuito",
+        category: "Gastronomia",
+        zone: "Centro",
+        price: "Gratuito",
+        accessibility: ["Cadeirante", "Banheiro acessível"],
+        image: "https://images.pexels.com/photos/32635586/pexels-photo-32635586.jpeg",
+        alt: "Imagem ilustrativa de um espaço gastronômico",
+        description: "Complexo à beira do Guaíba que reúne gastronomia, lazer e opções de entretenimento.",
+        features: ["Cadeirante", "Banheiro acessível", "Restaurantes e lazer"],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Cais+Embarcadero+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/explore/tags/caisembarcadero/"
+    },
+    {
+        id: "fundacao-ibere",
+        title: "Fundação Iberê / Pôr do Sol",
+        meta: "Cultura • Gratuito",
+        category: "Cultura",
+        zone: "Zona Sul",
+        price: "Gratuito",
+        accessibility: ["Cadeirante"],
+        image: "https://images.pexels.com/photos/38075637/pexels-photo-38075637.jpeg",
+        alt: "Imagem ilustrativa do pôr do sol no Guaíba",
+        description: "Uma opção para apreciar a paisagem do Guaíba na região da Fundação Iberê Camargo.",
+        features: ["Cadeirante", "Passeio ao ar livre", "Vista para o Guaíba"],
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Fundacao+Ibere+Camargo+Porto+Alegre",
+        instagramUrl: "https://www.instagram.com/explore/tags/fundacaoiberecamargo/"
     }
 ];
 
@@ -122,6 +281,7 @@ function isFree(item) {
 
 function isAccessible(item) {
     return item.accessibility === true ||
+        (Array.isArray(item.accessibility) && item.accessibility.length > 0) ||
         item.features.some(feature =>
             feature.toLowerCase() === "acesso facilitado"
         );
@@ -332,32 +492,31 @@ let resultsSource = [];
 
 let resultsFilters = {
     category: "Todas",
-    free: false,
-    accessible: false
+    zone: "Todas",
+    price: "Todos",
+    accessibility: "Todas"
 };
 
 function filterResults() {
     let filtered = resultsSource.filter(item => {
-
-        const category = item.category;
-
-        const isOutdoor =
-            category === "Parques" ||
-            category === "Esportes";
-
-        const isCulture = category === "Shows";
-
-        const isFood = category === "Comida";
-
         const categoryMatch =
             resultsFilters.category === "Todas" ||
-            (resultsFilters.category === "Ao ar livre" && isOutdoor) ||
-            (resultsFilters.category === "Cultura" && isCulture) ||
-            (resultsFilters.category === "Gastronomia" && isFood);
+            item.category === resultsFilters.category;
 
-        return categoryMatch &&
-            (!resultsFilters.free || isFree(item)) &&
-            (!resultsFilters.accessible || isAccessible(item));
+        const zoneMatch =
+            resultsFilters.zone === "Todas" ||
+            item.zone === resultsFilters.zone;
+
+        const priceMatch =
+            resultsFilters.price === "Todos" ||
+            item.price === resultsFilters.price;
+
+        const accessibilityMatch =
+            resultsFilters.accessibility === "Todas" ||
+            (Array.isArray(item.accessibility) &&
+                item.accessibility.includes(resultsFilters.accessibility));
+
+        return categoryMatch && zoneMatch && priceMatch && accessibilityMatch;
     });
 
     renderList($("results-list"), filtered);
@@ -379,9 +538,12 @@ function showResults(title, list) {
 
     resultsSource = list;
 
-    resultsFilters.category = "Todas";
-    resultsFilters.free = false;
-    resultsFilters.accessible = false;
+    resultsFilters = {
+        category: "Todas",
+        zone: "Todas",
+        price: "Todos",
+        accessibility: "Todas"
+    };
 
     document.querySelectorAll("[data-filter-category]").forEach(b => {
         b.classList.toggle(
@@ -390,8 +552,12 @@ function showResults(title, list) {
         );
     });
 
-    $("filter-free").classList.remove("active");
-    $("filter-accessible").classList.remove("active");
+    $("filter-zone").value = "Todas";
+    $("filter-accessibility").value = "Todas";
+
+    document.querySelectorAll("[data-filter-price]").forEach(b => {
+        b.classList.toggle("active", b.dataset.filterPrice === "Todos");
+    });
 
     filterResults();
 
@@ -413,28 +579,29 @@ document.querySelectorAll("[data-filter-category]").forEach(button => {
     };
 });
 
-/* Filtro de gratuitos */
-$("filter-free").onclick = () => {
-    resultsFilters.free = !resultsFilters.free;
+/* Botões de preço */
+document.querySelectorAll("[data-filter-price]").forEach(button => {
+    button.onclick = () => {
+        resultsFilters.price = button.dataset.filterPrice;
 
-    $("filter-free").classList.toggle("active", resultsFilters.free);
+        document.querySelectorAll("[data-filter-price]").forEach(b => {
+            b.classList.toggle("active", b === button);
+        });
 
+        filterResults();
+    };
+});
+
+/* Filtros de região e acessibilidade */
+$("filter-zone").addEventListener("change", event => {
+    resultsFilters.zone = event.target.value;
     filterResults();
-    icons();
-};
+});
 
-/* Filtro de acessibilidade */
-$("filter-accessible").onclick = () => {
-    resultsFilters.accessible = !resultsFilters.accessible;
-
-    $("filter-accessible").classList.toggle(
-        "active",
-        resultsFilters.accessible
-    );
-
+$("filter-accessibility").addEventListener("change", event => {
+    resultsFilters.accessibility = event.target.value;
     filterResults();
-    icons();
-};
+});
 
 
 /* Detalhes dos lugares */
@@ -624,26 +791,161 @@ $("all-events").onclick = () => {
 
 
 /* Barra de pesquisa */
-$("search").addEventListener("input", e => {
-    let q = e.target.value.trim().toLocaleLowerCase("pt-BR");
+function normalizeSearchText(value) {
+    return (value || "")
+        .toLocaleLowerCase("pt-BR")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+}
 
-    if (q) {
-        showResults(
-            "Resultados da busca",
-            items.filter(x =>
-                (x.title + " " + x.meta + " " + x.category)
-                    .toLocaleLowerCase("pt-BR")
-                    .includes(q)
-            )
-        );
-    } else {
+function performSearch() {
+    const query = normalizeSearchText($("search").value.trim());
+
+    if (!query) {
         go("home");
+        return;
+    }
+
+    const matches = items.filter(item => {
+        const features = Array.isArray(item.features) ? item.features : [];
+        const accessibility = Array.isArray(item.accessibility)
+            ? item.accessibility
+            : [];
+
+        const searchableText = [
+            item.title,
+            item.meta,
+            item.category,
+            item.zone,
+            item.description,
+            item.price,
+            ...features,
+            ...accessibility
+        ].join(" ");
+
+        return normalizeSearchText(searchableText).includes(query);
+    });
+
+    showResults("Resultados da busca", matches);
+}
+
+let suggestionIndex = -1;
+let visibleSuggestions = [];
+
+function closeSearchSuggestions() {
+    $("search-suggestions").classList.remove("open");
+    $("search-suggestions").replaceChildren();
+    $("search").removeAttribute("aria-expanded");
+    $("search").removeAttribute("aria-activedescendant");
+    suggestionIndex = -1;
+    visibleSuggestions = [];
+}
+
+function renderSearchSuggestions() {
+    const query = normalizeSearchText($("search").value.trim());
+    const container = $("search-suggestions");
+
+    if (!query) {
+        closeSearchSuggestions();
+        return;
+    }
+
+    visibleSuggestions = items
+        .filter(item => normalizeSearchText(item.title).includes(query))
+        .sort((a, b) => {
+            const aTitle = normalizeSearchText(a.title);
+            const bTitle = normalizeSearchText(b.title);
+            const aStarts = aTitle.startsWith(query) ? 0 : 1;
+            const bStarts = bTitle.startsWith(query) ? 0 : 1;
+            return aStarts - bStarts || aTitle.localeCompare(bTitle, "pt-BR");
+        })
+        .slice(0, 6);
+
+    container.replaceChildren();
+    suggestionIndex = -1;
+
+    if (!visibleSuggestions.length) {
+        closeSearchSuggestions();
+        return;
+    }
+
+    visibleSuggestions.forEach((item, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "search-suggestion";
+        button.id = `search-suggestion-${index}`;
+        button.setAttribute("role", "option");
+        button.innerHTML = `
+            <span>
+                <strong>${item.title}</strong>
+                <small>${item.category} • ${item.zone}</small>
+            </span>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+        `;
+        button.onclick = () => {
+            $("search").value = item.title;
+            closeSearchSuggestions();
+            openDetail(item.id);
+        };
+        container.appendChild(button);
+    });
+
+    container.classList.add("open");
+    $("search").setAttribute("aria-expanded", "true");
+    icons();
+}
+
+function updateSuggestionSelection() {
+    const buttons = Array.from($("search-suggestions").querySelectorAll(".search-suggestion"));
+
+    buttons.forEach((button, index) => {
+        button.classList.toggle("selected", index === suggestionIndex);
+    });
+
+    if (suggestionIndex >= 0) {
+        $("search").setAttribute("aria-activedescendant", buttons[suggestionIndex].id);
+    } else {
+        $("search").removeAttribute("aria-activedescendant");
+    }
+}
+
+$("search-form").addEventListener("submit", event => {
+    event.preventDefault();
+    closeSearchSuggestions();
+    performSearch();
+});
+
+$("search").addEventListener("input", () => {
+    renderSearchSuggestions();
+});
+
+$("search").addEventListener("keydown", event => {
+    if (!visibleSuggestions.length) return;
+
+    if (event.key === "ArrowDown") {
+        event.preventDefault();
+        suggestionIndex = (suggestionIndex + 1) % visibleSuggestions.length;
+        updateSuggestionSelection();
+    } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        suggestionIndex = suggestionIndex <= 0
+            ? visibleSuggestions.length - 1
+            : suggestionIndex - 1;
+        updateSuggestionSelection();
+    } else if (event.key === "Enter" && suggestionIndex >= 0) {
+        event.preventDefault();
+        const item = visibleSuggestions[suggestionIndex];
+        $("search").value = item.title;
+        closeSearchSuggestions();
+        openDetail(item.id);
+    } else if (event.key === "Escape") {
+        closeSearchSuggestions();
     }
 });
 
-$("search").addEventListener("keydown", e => {
-    if (e.key === "Enter") {
-        e.preventDefault();
+document.addEventListener("click", event => {
+    if (!event.target.closest(".search-wrap")) {
+        closeSearchSuggestions();
     }
 });
 

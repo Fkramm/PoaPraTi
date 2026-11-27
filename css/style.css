@@ -47,6 +47,7 @@ button {
 
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 a:focus-visible {
     outline: 3px solid var(--orange);
     outline-offset: 2px;
@@ -252,6 +253,81 @@ main {
 
 .searchbox input::placeholder {
     color: #66747c;
+}
+
+.search-suggestions {
+    display: none;
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    top: 52px;
+    max-height: 280px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #bdd4dc;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px #003d5d24;
+    z-index: 10;
+}
+
+.search-suggestions.open {
+    display: grid;
+}
+
+.search-suggestion {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 13px;
+    border: 0;
+    border-bottom: 1px solid #edf2f3;
+    background: white;
+    color: var(--ink);
+    text-align: left;
+}
+
+.search-suggestion:last-child {
+    border-bottom: 0;
+}
+
+.search-suggestion:hover,
+.search-suggestion.selected {
+    background: #edf7f8;
+}
+
+.search-suggestion strong,
+.search-suggestion small {
+    display: block;
+}
+
+.search-suggestion strong {
+    color: var(--navy);
+    font-size: 13px;
+}
+
+.search-suggestion small {
+    margin-top: 2px;
+    color: #66747c;
+    font-size: 11px;
+}
+
+.search-suggestion svg {
+    width: 17px;
+    height: 17px;
+    color: var(--navy);
+}
+
+.search-submit {
+    border: 0;
+    background: transparent;
+    color: var(--navy);
+    padding: 0;
+    display: grid;
+    place-items: center;
+    flex: none;
 }
 
 /* Conteúdo e títulos das seções */
@@ -745,7 +821,8 @@ main {
 .close {
     position: absolute;
     top: 14px;
-    right: 14px;
+    left: 14px;
+    z-index: 21;
     background: white;
     border: 0;
     border-radius: 50%;
@@ -787,6 +864,8 @@ main {
 
 .night .menu,
 .night .searchbox,
+.night .search-suggestions,
+.night .search-suggestion,
 .night .category,
 .night .feature-card,
 .night .event-card,
@@ -1336,6 +1415,28 @@ main {
 
 .filter-heading svg {
     width: 17px;
+}
+
+.filter-group + .filter-group {
+    margin-top: 16px;
+}
+
+.filter-group h3 {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 900;
+    margin: 0 0 9px;
+}
+
+.filter-group select {
+    width: 100%;
+    border: 1px solid #d8e4e5;
+    border-radius: 10px;
+    background: white;
+    color: var(--navy);
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 13px;
 }
 
 .filter-label {
