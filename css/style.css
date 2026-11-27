@@ -639,6 +639,20 @@ main {
     z-index: 1;
 }
 
+.map-popup-button {
+    border: 0;
+    background: var(--navy);
+    color: white;
+    border-radius: 6px;
+    padding: 7px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.night .map-popup-button {
+    background: #004E78;
+}
+
 .map-note {
     font-size: 12px;
     color: #60727b;

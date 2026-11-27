@@ -85,12 +85,22 @@ const items = [
 ];
 
 /* Configurações iniciais */
-let records = JSON.parse(localStorage.getItem("poa-favorites") || "[]");
+let records;
+
+try {
+    records = JSON.parse(localStorage.getItem("poa-favorites") || "[]");
+
+    if (!Array.isArray(records)) {
+        records = [];
+    }
+} catch {
+    records = [];
+}
+
 let currentSlide = 0;
 const featuredSlides = ["orla", "gasometro", "redencao", "gastronomia"];
 let currentDetail = null;
 let map = null;
-let activeCategory = "";
 
 const $ = id => document.getElementById(id);
 
@@ -105,6 +115,18 @@ function notify(msg) {
     $("detail-status").textContent = msg;
 }
 
+function isFree(item) {
+    return item.meta.toLowerCase().includes("gratuito") ||
+        item.features.some(feature => feature.toLowerCase() === "gratuito");
+}
+
+function isAccessible(item) {
+    return item.accessibility === true ||
+        item.features.some(feature =>
+            feature.toLowerCase() === "acesso facilitado"
+        );
+}
+
 
 /* Sistema de favoritos */
 function saved(id) {
@@ -113,13 +135,13 @@ function saved(id) {
 
 function refreshHearts() {
     document.querySelectorAll("[data-favorite]").forEach(b => {
-        let on = saved(b.dataset.favorite);
+        const isSaved = saved(b.dataset.favorite);
 
-        b.classList.toggle("saved", on);
+        b.classList.toggle("saved", isSaved);
 
         b.setAttribute(
             "aria-label",
-            (on ? "Remover dos favoritos: " : "Salvar nos favoritos: ") +
+            (isSaved ? "Remover dos favoritos: " : "Salvar nos favoritos: ") +
             (items.find(x => x.id === b.dataset.favorite)?.title || "item")
         );
     });
@@ -135,7 +157,7 @@ function refreshHearts() {
     }
 }
 
-function toggleFavorite(id, button) {
+function toggleFavorite(id) {
     const exists = records.includes(id);
 
     records = exists
@@ -155,7 +177,7 @@ function toggleFavorite(id, button) {
 function card(item) {
     let el = document.createElement("article");
 
-    el.className = "result-card canva-card";
+    el.className = "result-card";
 
     const categoryNames = {
         "Parques": "Ao ar livre",
@@ -171,15 +193,8 @@ function card(item) {
         "Comida": "utensils"
     };
 
-    const isFree =
-        item.meta.toLowerCase().includes("gratuito") ||
-        item.features.some(f => f.toLowerCase() === "gratuito");
-
-    const hasAccessibility =
-        item.accessibility === true ||
-        item.features.some(f =>
-            f.toLowerCase() === "acesso facilitado"
-        );
+    const free = isFree(item);
+    const hasAccessibility = isAccessible(item);
 
     const accessibilityText = hasAccessibility
         ? "Acesso facilitado"
@@ -213,7 +228,7 @@ function card(item) {
                     ${item.meta}
                 </span>
 
-                ${isFree ? `
+                ${free ? `
                     <span>
                         <i data-lucide="ticket"></i>
                         Gratuito
@@ -340,19 +355,9 @@ function filterResults() {
             (resultsFilters.category === "Cultura" && isCulture) ||
             (resultsFilters.category === "Gastronomia" && isFood);
 
-        const isFree =
-            item.meta.toLowerCase().includes("gratuito") ||
-            item.features.some(f => f.toLowerCase() === "gratuito");
-
-        const isAccessible =
-            item.accessibility === true ||
-            item.features.some(f =>
-                f.toLowerCase() === "acesso facilitado"
-            );
-
         return categoryMatch &&
-            (!resultsFilters.free || isFree) &&
-            (!resultsFilters.accessible || isAccessible);
+            (!resultsFilters.free || isFree(item)) &&
+            (!resultsFilters.accessible || isAccessible(item));
     });
 
     renderList($("results-list"), filtered);
@@ -541,17 +546,7 @@ function initMap() {
         let button = document.createElement("button");
 
         button.textContent = "Ver " + name;
-        button.className = "canva-button";
-
-        button.style.cssText = `
-            border: 0;
-            background: #004E78;
-            color: white;
-            border-radius: 6px;
-            padding: 7px;
-            font-weight: 800;
-            cursor: pointer;
-        `;
+        button.className = "map-popup-button";
 
         button.onclick = () => openDetail(id);
 
@@ -596,15 +591,15 @@ $("theme-button").onclick = () => {
 /* Categorias e filtros */
 document.querySelectorAll(".category").forEach(b => {
     b.onclick = () => {
-        activeCategory = b.dataset.category;
+        const category = b.dataset.category;
 
         document.querySelectorAll(".category").forEach(c => {
             c.classList.toggle("active", c === b);
         });
 
         showResults(
-            activeCategory,
-            items.filter(x => x.category === activeCategory)
+            category,
+            items.filter(x => x.category === category)
         );
     };
 });
@@ -666,13 +661,13 @@ document.addEventListener("click", e => {
     let b = e.target.closest("[data-favorite]");
 
     if (b) {
-        toggleFavorite(b.dataset.favorite, b);
+        toggleFavorite(b.dataset.favorite);
     }
 });
 
 $("detail-favorite").onclick = () => {
     if (currentDetail) {
-        toggleFavorite(currentDetail, $("detail-favorite"));
+        toggleFavorite(currentDetail);
     }
 };
 
