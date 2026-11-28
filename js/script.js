@@ -407,7 +407,7 @@ try {
 }
 
 let currentSlide = 0;
-const featuredSlides = ["orla", "gasometro", "redencao", "gastronomia"];
+const featuredSlides = ["orla", "gasometro", "redencao", "mercado"];
 let currentDetail = null;
 let map = null;
 
@@ -431,7 +431,13 @@ function notify(msg) {
 }
 
 function isFree(item) {
-    return item.meta.toLowerCase().includes("gratuito") ||
+    const prices = Array.isArray(item.price) ? item.price : [item.price];
+
+    return prices.some(price =>
+        typeof price === "string" &&
+        normalizeSearchText(price) === "gratuito"
+    ) ||
+        item.meta.toLowerCase().includes("gratuito") ||
         item.features.some(feature => feature.toLowerCase() === "gratuito");
 }
 
@@ -487,7 +493,15 @@ function toggleFavorite(id) {
         ? records.filter(x => x !== id)
         : [...records, id];
 
-    localStorage.setItem("poa-favorites", JSON.stringify(records));
+    try {
+        localStorage.setItem("poa-favorites", JSON.stringify(records));
+    } catch {
+        records = exists
+            ? [...records, id]
+            : records.filter(x => x !== id);
+        notify("Não foi possível salvar nos favoritos neste navegador.");
+        return;
+    }
 
     notify(exists ? "Removido dos favoritos." : "Salvo nos favoritos.");
 
@@ -506,14 +520,18 @@ function card(item) {
         "Parques": "Ao ar livre",
         "Esportes": "Ao ar livre",
         "Shows": "Cultura",
-        "Comida": "Gastronomia"
+        "Gastronomia": "Gastronomia",
+        "Cultura": "Cultura",
+        "Eventos": "Eventos"
     };
 
     const categoryIcons = {
         "Parques": "trees",
         "Esportes": "bike",
         "Shows": "landmark",
-        "Comida": "utensils"
+        "Gastronomia": "utensils",
+        "Cultura": "landmark",
+        "Eventos": "calendar-days"
     };
 
     const free = isFree(item);
@@ -690,7 +708,10 @@ function filterResults() {
         const accessibilityMatch =
             resultsFilters.accessibility === "Todas" ||
             (Array.isArray(item.accessibility) &&
-                item.accessibility.includes(resultsFilters.accessibility));
+                item.accessibility.some(value =>
+                    normalizeSearchText(value) ===
+                    normalizeSearchText(resultsFilters.accessibility)
+                ));
 
         return categoryMatch && zoneMatch && priceMatch && accessibilityMatch;
     });
