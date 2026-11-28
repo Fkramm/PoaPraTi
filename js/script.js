@@ -411,6 +411,12 @@ const featuredSlides = ["orla", "gasometro", "redencao", "gastronomia"];
 let currentDetail = null;
 let map = null;
 
+function getMapStyle(isNight) {
+    return isNight
+        ? "https://tiles.openfreemap.org/styles/dark"
+        : "https://tiles.openfreemap.org/styles/bright";
+}
+
 const $ = id => document.getElementById(id);
 
 
@@ -640,7 +646,7 @@ function go(view) {
 
     if (view === "map") {
         initMap();
-        setTimeout(() => map.invalidateSize(), 80);
+        setTimeout(() => map.resize(), 80);
     }
 
     if (view === "favorites") {
@@ -856,21 +862,18 @@ function slide(n, direction) {
 }
 
 
-/* Mapa com Leaflet e OpenStreetMap */
+/* Mapa interativo */
 function initMap() {
     if (map) return;
 
-    map = L.map("map", {
-        scrollWheelZoom: false
-    }).setView([-30.04, -51.22], 12);
-
-    map.attributionControl.setPrefix(false);
-
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
-    }).addTo(map);
+    map = new maplibregl.Map({
+        container: "map",
+        style: getMapStyle($("app").classList.contains("night")),
+        center: [-51.22, -30.04],
+        zoom: 12,
+        scrollZoom: false
+    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
 
     const locations = new Map();
 
@@ -890,8 +893,9 @@ function initMap() {
             locations.get(key).items.push(item);
         });
 
-    const markers = Array.from(locations.values(), location => {
-        let marker = L.marker([location.lat, location.lng]).addTo(map);
+    const markerLocations = Array.from(locations.values());
+
+    markerLocations.forEach(location => {
         let popup = document.createElement("div");
         popup.className = "map-popup-actions";
 
@@ -903,13 +907,26 @@ function initMap() {
             popup.appendChild(button);
         });
 
-        marker.bindPopup(popup);
-        return marker;
+        const marker = new maplibregl.Marker({
+            anchor: "bottom",
+            // Evita o deslocamento padrão do pino em relação à coordenada.
+            offset: [0, 0]
+        })
+            .setLngLat([location.lng, location.lat])
+            .setPopup(new maplibregl.Popup({ offset: 25 }).setDOMContent(popup))
+            .addTo(map);
+        marker.getElement().setAttribute(
+            "aria-label",
+            location.items.map(item => item.title).join(", ")
+        );
     });
 
-    if (markers.length) {
-        const bounds = L.featureGroup(markers).getBounds();
-        map.fitBounds(bounds, { padding: [30, 30], maxZoom: 14 });
+    if (markerLocations.length) {
+        const bounds = new maplibregl.LngLatBounds();
+        markerLocations.forEach(location => {
+            bounds.extend([location.lng, location.lat]);
+        });
+        map.fitBounds(bounds, { padding: 30, maxZoom: 14 });
     }
 }
 
@@ -933,6 +950,12 @@ function updateThemeLogo(isNight) {
         : "./images/logo.png";
 }
 
+function updateMapTheme(isNight) {
+    if (map) {
+        map.setStyle(getMapStyle(isNight));
+    }
+}
+
 
 /* Alternância de tema */
 $("theme-button").onclick = () => {
@@ -941,6 +964,7 @@ $("theme-button").onclick = () => {
     document.body.classList.toggle("night", isNight);
     localStorage.setItem("poa-theme", isNight ? "night" : "light");
     updateThemeLogo(isNight);
+    updateMapTheme(isNight);
 
     $("theme-button").innerHTML = `
         <i data-lucide="${
