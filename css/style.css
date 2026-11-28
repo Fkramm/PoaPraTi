@@ -715,6 +715,12 @@ main {
     z-index: 1;
 }
 
+.map-popup-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
 .map-popup-button {
     border: 0;
     background: var(--navy);
@@ -897,6 +903,53 @@ main {
     box-shadow: inset 0 0 0 1px #fff;
 }
 
+.night .searchbox {
+    border-color: #3a3a3a;
+}
+
+.night .search-suggestion {
+    border-bottom-color: #303030;
+}
+
+.night .search-suggestion:hover,
+.night .search-suggestion.selected {
+    background: #26383c;
+}
+
+.night .search-suggestion small {
+    color: #a4afb3;
+}
+
+.night .filter-panel {
+    background: #111;
+    border-color: #303030;
+}
+
+.night .filter-group select,
+.night .filter-option {
+    background: #1a1a1a;
+    border-color: #3a3a3a;
+    color: #fff;
+}
+
+.night .filter-group select option {
+    background: #1a1a1a;
+    color: #fff;
+}
+
+.night .filter-option.active,
+.night .detail-link,
+.night .result-details {
+    background: #36545b;
+    border-color: #36545b;
+    color: #fff;
+}
+
+.night .profile-box .pill {
+    background: #514a2c;
+    color: #fff;
+}
+
 .night .menu button,
 .night .menu button:hover,
 .night .textlink,
@@ -933,7 +986,8 @@ main {
 }
 
 .night .searchbox input::placeholder {
-    opacity: .75;
+    color: #a4afb3;
+    opacity: 1;
 }
 
 .night .dot.active {
@@ -944,6 +998,13 @@ main {
 .night .feature-chip,
 .night .tag {
     color: #fff;
+}
+
+.night .result-category {
+    background: #111;
+    color: #fff;
+    border: 1px solid #303030;
+    box-shadow: 0 2px 8px #0008;
 }
 
 /* Rodapé e informações extras */

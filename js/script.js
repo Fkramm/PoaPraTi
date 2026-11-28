@@ -7,6 +7,8 @@ const items = [
         category: "Parques",
         zone: "Zona Sul",
         price: "Gratuito",
+        lat: -30.0345,
+        lng: -51.2364,
         accessibility: ["Cadeirante", "Banheiro acessível", "Piso tátil"],
         image: "./images/orla-guaiba.jpg",
         alt: "Imagem ilustrativa da Orla do Guaíba",
@@ -29,6 +31,8 @@ const items = [
         category: "Parques",
         zone: "Centro",
         price: "Gratuito",
+        lat: -30.0369,
+        lng: -51.2185,
         accessibility: ["Cadeirante", "Banheiro acessível"],
         image: "./images/redencao.jpg",
         alt: "Imagem ilustrativa de um parque arborizado",
@@ -48,6 +52,8 @@ const items = [
         category: "Cultura",
         zone: "Centro",
         price: "Gratuito",
+        lat: -30.0377,
+        lng: -51.2410,
         accessibility: ["Cadeirante", "Banheiro acessível"],
         image: "./images/usina-gasometro.jpg",
         alt: "Imagem ilustrativa da Usina do Gasômetro",
@@ -67,6 +73,8 @@ const items = [
         category: "Gastronomia",
         zone: "Centro",
         price: "Gratuito",
+        lat: -30.0275,
+        lng: -51.2284,
         accessibility: ["Cadeirante", "Banheiro acessível"],
         image: "./images/mercado-publico.jpg",
         alt: "Imagem ilustrativa de gastronomia",
@@ -82,6 +90,8 @@ const items = [
         category: "Cultura",
         zone: "Centro",
         price: "Gratuito",
+        lat: -30.0311,
+        lng: -51.229,
         accessibility: ["Cadeirante", "Elevador", "Libras"],
         image: "./images/mario-quintana.jpg",
         alt: "Imagem ilustrativa de um espaço cultural",
@@ -97,6 +107,8 @@ const items = [
         category: "Cultura",
         zone: "Zona Sul",
         price: "Pago",
+        lat: -30.0877,
+        lng: -51.2419,
         accessibility: ["Cadeirante", "Elevador", "Banheiro acessível"],
         image: "./images/camargo.jpg",
         alt: "Imagem ilustrativa de um museu",
@@ -112,6 +124,8 @@ const items = [
         category: "Parques",
         zone: "Zona Norte",
         price: "Gratuito",
+        lat: -30.044,
+        lng: -51.171,
         accessibility: ["Cadeirante", "Banheiro acessível"],
         image: "./images/germania.jpg",
         alt: "Imagem ilustrativa de um parque",
@@ -127,6 +141,8 @@ const items = [
         category: "Esportes",
         zone: "Zona Norte",
         price: "Pago",
+        lat: -29.9749,
+        lng: -51.195,
         accessibility: ["Cadeirante", "Elevador", "Banheiro acessível"],
         image: "./images/arena-gremio.jpg",
         alt: "Imagem ilustrativa de um estádio",
@@ -142,6 +158,8 @@ const items = [
         category: "Esportes",
         zone: "Zona Sul",
         price: "Pago",
+        lat: -30.0645,
+        lng: -51.2363,
         accessibility: ["Cadeirante", "Elevador", "Banheiro acessível"],
         image: "./images/beira-rio.jpg",
         alt: "Imagem ilustrativa de um estádio",
@@ -157,6 +175,8 @@ const items = [
         category: "Gastronomia",
         zone: "Centro",
         price: "Gratuito",
+        lat: -30.0368,
+        lng: -51.2098,
         accessibility: ["Cadeirante"],
         image: "./images/feira-bomfim.jpg",
         alt: "Imagem ilustrativa de uma feira",
@@ -172,6 +192,8 @@ const items = [
         category: "Parques",
         zone: "Zona Leste",
         price: "Pago",
+        lat: -30.052,
+        lng: -51.177,
         accessibility: ["Cadeirante", "Banheiro acessível"],
         image: "./images/jardim.jpg",
         alt: "Imagem ilustrativa de um jardim",
@@ -187,6 +209,8 @@ const items = [
         category: "Esportes",
         zone: "Zona Sul",
         price: "Gratuito",
+        lat: -30.038,
+        lng: -51.231,
         accessibility: ["Cadeirante", "Banheiro acessível"],
         image: "./images/marinha.jpg",
         alt: "Imagem ilustrativa de uma área verde",
@@ -202,6 +226,8 @@ const items = [
         category: "Gastronomia",
         zone: "Centro",
         price: "Gratuito",
+        lat: -30.0276,
+        lng: -51.2298,
         accessibility: ["Cadeirante", "Banheiro acessível"],
         image: "./images/embarcadero.jpg",
         alt: "Imagem ilustrativa de um espaço gastronômico",
@@ -221,6 +247,8 @@ const items = [
         zone: "Centro",
         price: "Pago",
         date: "2026-12-05",
+        lat: -30.041,
+        lng: -51.217,
         accessibility: ["cadeirante", "piso tátil", "banheiro acessível"],
         image: "./images/churrasquinho.jpg",
         alt: "Imagem ilustrativa de um show musical",
@@ -245,6 +273,8 @@ const items = [
         zone: "Zona Norte",
         price: "Pago",
         date: "2026-12-19",
+        lat: -29.9749,
+        lng: -51.195,
         accessibility: ["cadeirante", "elevador", "banheiro acessível"],
         image: "./images/universo-alegria.jpg",
         alt: "Imagem ilustrativa de um festival musical",
@@ -271,8 +301,10 @@ const items = [
         zone: "Centro",
         price: ["Gratuito", "Pago"],
         date: "2026-12-03",
+        lat: -30.041,
+        lng: -51.217,
         accessibility: ["cadeirante", "piso tátil"],
-        image: "https://images.pexels.com/photos/1708601/pexels-photo-1708601.jpeg",
+        image: "./images/poa-encantada.jpg",
         alt: "Imagem ilustrativa de decoração natalina",
         description: "Uma programação especial de Natal no Parque Harmonia, com atrações gratuitas e pagas, incluindo o espetáculo Meu Pedido de Natal.",
         features: [
@@ -294,8 +326,10 @@ const items = [
         zone: "Centro",
         price: ["Gratuito", "Pago"],
         date: "2026-12-31",
+        lat: -30.0276,
+        lng: -51.2298,
         accessibility: ["cadeirante"],
-        image: "https://images.pexels.com/photos/1693095/pexels-photo-1693095.jpeg",
+        image: "./images/poa-reveillon.jpg",
         alt: "Imagem ilustrativa de fogos de artifício",
         description: "Celebração de Ano-Novo em Porto Alegre, com programação prevista das 16h30 do dia 31 de dezembro até as 3h do dia 1º de janeiro. Também haverá transmissão pelo canal oficial da Prefeitura no YouTube.",
         features: [
@@ -318,6 +352,8 @@ const items = [
         zone: "Centro",
         price: "Gratuito",
         date: "2026-11-28",
+        lat: -30.0276,
+        lng: -51.2298,
         accessibility: ["cadeirante", "banheiro acessível"],
         image: "./images/festival-viva-rs.jpg",
         alt: "Festival Viva o RS",
@@ -340,8 +376,10 @@ const items = [
         zone: "Zona Norte",
         price: "Gratuito",
         date: "2026-12-05",
+        lat: -30.001,
+        lng: -51.185,
         accessibility: ["cadeirante", "banheiro acessível"],
-        image: "https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg",
+        image: "./images/hiphop.jpg",
         alt: "Imagem ilustrativa de uma apresentação musical",
         description: "Comemoração dos três anos do Museu da Cultura Hip Hop RS, com apresentação musical gratuita.",
         features: [
@@ -834,25 +872,45 @@ function initMap() {
             '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
     }).addTo(map);
 
-    [
-        [-30.0345, -51.2364, "Orla do Guaíba", "orla"],
-        [-30.0369, -51.2185, "Parque da Redenção", "redencao"],
-        [-30.0319, -51.2358, "Usina do Gasômetro", "gasometro"]
-    ].forEach(([lat, lng, name, id]) => {
-        let marker = L.marker([lat, lng]).addTo(map);
+    const locations = new Map();
 
+    items
+        .filter(item => Number.isFinite(item.lat) && Number.isFinite(item.lng))
+        .forEach(item => {
+            const key = `${item.lat},${item.lng}`;
+
+            if (!locations.has(key)) {
+                locations.set(key, {
+                    lat: item.lat,
+                    lng: item.lng,
+                    items: []
+                });
+            }
+
+            locations.get(key).items.push(item);
+        });
+
+    const markers = Array.from(locations.values(), location => {
+        let marker = L.marker([location.lat, location.lng]).addTo(map);
         let popup = document.createElement("div");
-        let button = document.createElement("button");
+        popup.className = "map-popup-actions";
 
-        button.textContent = "Ver " + name;
-        button.className = "map-popup-button";
-
-        button.onclick = () => openDetail(id);
-
-        popup.appendChild(button);
+        location.items.forEach(item => {
+            let button = document.createElement("button");
+            button.textContent = "Ver " + item.title;
+            button.className = "map-popup-button";
+            button.onclick = () => openDetail(item.id);
+            popup.appendChild(button);
+        });
 
         marker.bindPopup(popup);
+        return marker;
     });
+
+    if (markers.length) {
+        const bounds = L.featureGroup(markers).getBounds();
+        map.fitBounds(bounds, { padding: [30, 30], maxZoom: 14 });
+    }
 }
 
 
@@ -869,6 +927,12 @@ $("menu-button").onclick = () => {
     $("menu-button").setAttribute("aria-expanded", String(open));
 };
 
+function updateThemeLogo(isNight) {
+    $("logo").src = isNight
+        ? "./images/logo-escuro.png"
+        : "./images/logo.png";
+}
+
 
 /* Alternância de tema */
 $("theme-button").onclick = () => {
@@ -876,6 +940,7 @@ $("theme-button").onclick = () => {
 
     document.body.classList.toggle("night", isNight);
     localStorage.setItem("poa-theme", isNight ? "night" : "light");
+    updateThemeLogo(isNight);
 
     $("theme-button").innerHTML = `
         <i data-lucide="${
@@ -1129,6 +1194,7 @@ if (localStorage.getItem("poa-theme") === "night") {
     $("app").classList.add("night");
     document.body.classList.add("night");
     $("theme-button").innerHTML = '<i data-lucide="sun"></i>';
+    updateThemeLogo(true);
 }
 
 icons();
